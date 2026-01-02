@@ -1,0 +1,31 @@
+{
+  "name": "deepl-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node dist/server.js",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^6.9.0",
+    "google-translate-api-x": "^10.7.2",
+    "helmet": "^7.0.0",
+    "lru-cache": "^7.14.0",
+    "microsoft-translate-api": "^1.1.0",
+    "node-fetch": "^2.6.12"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-rate-limit": "^5.1.3",
+    "@types/helmet": "^0.0.48",
+    "@types/lru-cache": "^7.10.9",
+    "@types/node": "^25.0.3",
+    "@types/node-fetch": "^2.6.13",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
