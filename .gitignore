@@ -1,2 +1,4 @@
 .env
 /node_modules
+translation-cache.json
+.DS_Store
