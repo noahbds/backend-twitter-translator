@@ -17,7 +17,8 @@
     // --- Config ---
     const CONFIG = {
         API_URL: "http://localhost:3000/translate",
-        TARGET_LANG: "en", // Change to "fr" or your preferred language
+        TARGET_LANG: "en", // Translate into English
+        ALLOWED_LANGS: ["en", "fr"], // Do NOT translate these source languages
         BATCH_DELAY: 250,  // Wait 250ms to group tweets
         ROOT_MARGIN: "200px" // Pre-translate tweets 200px before they enter view
     };
@@ -91,9 +92,12 @@
         const text = element.innerText.replace(/\n/g, ' ').trim();
         if (!text || text.length < 2) return;
 
-        // Skip if Twitter says it's already in our target lang
+        // Skip if tweet is already in an allowed language (en/fr)
         const lang = element.getAttribute("lang");
-        if (lang && lang.startsWith(CONFIG.TARGET_LANG)) return;
+        if (lang) {
+            const normalized = lang.toLowerCase();
+            if (CONFIG.ALLOWED_LANGS.some(l => normalized.startsWith(l))) return;
+        }
 
         State.queue.set(element, text);
 
